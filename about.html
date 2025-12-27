@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حولنا - LUXE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A8B;
+            --terracotta: #C4704A;
+            --warm-white: #FAFAFA;
+            --charcoal: #2C2C2C;
+            --muted-gold: #D4A574;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--warm-white) 0%, #F5F5F5 100%);
+            color: var(--charcoal);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 154, 139, 0.4);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .team-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--sage);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gradient">LUXE</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage transition-colors">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage transition-colors">المنتجات</a>
+                    <a href="about.html" class="text-sage font-semibold">حولنا</a>
+                    <div class="relative">
+                        <button onclick="window.location.href='cart.html'" class="flex items-center space-x-2 text-gray-700 hover:text-sage transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                            <span id="cart-count" class="bg-sage text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-sage/10 to-terracotta/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-6xl font-bold mb-4 text-gradient">حول LUXE</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">إعادة تعريف التجارة الإلكترونية الفاخرة من خلال التميز المختار والتجارب الاستثنائية للعملاء</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 stagger-animation">قصتنا</h2>
+                    <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                        <p class="stagger-animation">
+                            تأسست LUXE في عام 2020، ونشأت من رؤية بسيطة ولكنها قوية: جعل منتجات أسلوب الحياة الفاخرة متاحة للعملاء المتخصصين في جميع أنحاء العالم. نحن نؤمن أن الفخامة ليست مجرد أسعار - إنها تتعلق بالجودة والحرفية والقصص وراء كل منتج.
+                        </p>
+                        <p class="stagger-animation">
+                            بدأت رحلتنا بمجموعة صغيرة من العناصر المختارة بعناية من المصممين الناشئين والعلامات التجارية الفاخرة المؤسسة. اليوم، نمونا إلى منصة عالمية تضم أكثر من 500 منتج فاخر عبر ست فئات مميزة، كل منها مختار بعناية لتلبية معاييرنا الصارمة للتميز.
+                        </p>
+                        <p class="stagger-animation">
+                            ما يميزنا هو التزامنا بتجربة العميل بأكملها. من واجهة التسوق البديهية لدينا إلى خدمة التوصيل بالقفازات البيضاء، كل نقطة اتصال مصممة لتعكس الطبيعة الفاخرة لمنتجاتنا والقيم التي نقف عليها.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="stagger-animation">
+                    <img src="resources/banner-products.png" alt="LUXE Company Story" class="w-full h-auto rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">مهمتنا وقيمنا</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto stagger-animation">المبادئ التوجيهية التي تشكل كل قرار نتخذه وكل تجربة نخلقها</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl bg-gray-50 stagger-animation">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">تميز الجودة</h3>
+                    <p class="text-gray-600">كل منتج في مجموعتنا يخضع لتقييم جودة صارم لضمان تلبية معاييرنا الفاخرة.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-2xl bg-gray-50 stagger-animation">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">التركيز على العميل</h3>
+                    <p class="text-gray-600">نضع عملاءنا في قلب كل ما نفعله، ونخلق تجارب شخصية تتجاوز التوقعات.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-2xl bg-gray-50 stagger-animation">
+                    <div class="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">الابتكار</h3>
+                    <p class="text-gray-600">نطور باستمرار منصتنا وعملياتنا لتقديم تجارب التجارة الإلكترونية المتطورة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="py-20 bg-gradient-to-r from-sage/10 to-terracotta/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">تأثيرنا</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto stagger-animation">أرقام تعكس التزامنا بالتميز والنمو</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="stagger-animation">
+                    <div class="stats-counter" data-target="500">0</div>
+                    <p class="text-gray-600 font-medium">منتجات فاخرة</p>
+                </div>
+                <div class="stagger-animation">
+                    <div class="stats-counter" data-target="50000">0</div>
+                    <p class="text-gray-600 font-medium">عملاء سعداء</p>
+                </div>
+                <div class="stagger-animation">
+                    <div class="stats-counter" data-target="25">0</div>
+                    <p class="text-gray-600 font-medium">دول تخدم</p>
+                </div>
+                <div class="stagger-animation">
+                    <div class="stats-counter" data-target="99">0</div>
+                    <p class="text-gray-600 font-medium">معدل الرضا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">تعرف على فريقنا</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto stagger-animation">الأفراد المتحمسون وراء نجاح LUXE</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="team-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/hulaglobal.com/d8b55e38d79fd87a290182e80540b2b857e0b8ff.webp" alt="Sarah Chen" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">سارة تشن</h3>
+                        <p class="text-sage font-semibold mb-3">المؤسس والرئيس التنفيذي</p>
+                        <p class="text-gray-600 text-sm">مع أكثر من 15 عامًا في تجارة التجزئة الفاخرة، أسست سارة LUXE لديمقراطية الوصول إلى منتجات أسلوب الحياة الفاخرة.</p>
+                    </div>
+                </div>
+
+                <div class="team-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.designscene.net/494c7c307625b6180b257d7bea04e0050669687c.jpg" alt="Marcus Rodriguez" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">ماركوس رودريغيز</h3>
+                        <p class="text-sage font-semibold mb-3">رئيس اختيار المنتجات</p>
+                        <p class="text-gray-600 text-sm">يجلب ماركوس عينه الحادة للتصميم والجودة، مما يضمن أن كل منتج يلبي معاييرنا الفاخرة.</p>
+                    </div>
+                </div>
+
+                <div class="team-card bg-white rounded-2xl shadow-lg overflow-hidden stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/cadf185d0a687c72c5c4fa056a8bd2aaf26662ba.jpg" alt="Emma Thompson" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">إيما تومبسون</h3>
+                        <p class="text-sage font-semibold mb-3">مدير تجربة العملاء</p>
+                        <p class="text-gray-600 text-sm">تقود إيما مبادراتنا المركزة على العملاء، مما يضمن أن كل تفاعل يتجاوز التوقعات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">تواصل معنا</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto stagger-animation">نود أن نسمع منك. تواصل معنا للشراكات، الدعم، أو مجرد تحية.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="stagger-animation">
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-sage/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">راسلنا عبر البريد الإلكتروني</h3>
+                                <p class="text-gray-600">hello@luxe.com</p>
+                                <p class="text-gray-600">support@luxe.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-sage/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">اتصل بنا</h3>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                                <p class="text-gray-600">الاثنين-الجمعة 9ص-6م بتوقيت الشرق</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-sage/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">زورنا</h3>
+                                <p class="text-gray-600">123 طريق الفخامة</p>
+                                <p class="text-gray-600">نيويورك، نيويورك 10001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stagger-animation">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الاسم الأول</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">اسم العائلة</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">الموضوع</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">الرسالة</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-gradient mb-4">LUXE</h3>
+                    <p class="text-gray-400">تميز مختار للحياة الحديثة. اكتشف منتجات فاخرة تعرف أسلوبك.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">المنتجات</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">حولنا</a></li>
+                        <li><a href="cart.html" class="hover:text-white transition-colors">السلة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">الفئات</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html?category=electronics" class="hover:text-white transition-colors">الإلكترونيات</a></li>
+                        <li><a href="products.html?category=fashion" class="hover:text-white transition-colors">الموضة</a></li>
+                        <li><a href="products.html?category=home" class="hover:text-white transition-colors">المنزل والمعيشة</a></li>
+                        <li><a href="products.html?category=beauty" class="hover:text-white transition-colors">الجمال</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">إنستغرام</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تويتر</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">فيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LUXE. جميع الحقوق محفوظة. مصنوع بتميز.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

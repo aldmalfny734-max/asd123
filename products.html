@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات - LUXE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A8B;
+            --terracotta: #C4704A;
+            --warm-white: #FAFAFA;
+            --charcoal: #2C2C2C;
+            --muted-gold: #D4A574;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--warm-white) 0%, #F5F5F5 100%);
+            color: var(--charcoal);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 154, 139, 0.4);
+        }
+        
+        .filter-checkbox:checked + .filter-label {
+            background-color: var(--sage);
+            color: white;
+        }
+        
+        .price-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: #ddd;
+            border-radius: 3px;
+            outline: none;
+        }
+        
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--sage);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gradient">LUXE</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage transition-colors">الرئيسية</a>
+                    <a href="products.html" class="text-sage font-semibold">المنتجات</a>
+                    <a href="about.html" class="text-gray-700 hover:text-sage transition-colors">حولنا</a>
+                    <div class="relative">
+                        <button id="cart-btn" onclick="window.location.href='cart.html'" class="flex items-center space-x-2 text-gray-700 hover:text-sage transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                            <span id="cart-count" class="bg-sage text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-sage/10 to-terracotta/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-6xl font-bold mb-4 text-gradient">مجموعتنا</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">اكتشف منتجات فاخرة في جميع الفئات، مختارة بعناية لأسلوب الحياة الحديث</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-xl font-semibold mb-6">الفلاتر</h3>
+
+                        <!-- Search -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">البحث في المنتجات</label>
+                            <input type="text" id="search-input" placeholder="ابحث..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-gray-700 mb-3">الفئات</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="electronics" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">الإلكترونيات</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="fashion" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">الموضة</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="home" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">المنزل والمعيشة</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="beauty" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">الجمال</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="sports" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">الرياضة</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="accessories" data-filter="category">
+                                    <span class="filter-label px-3 py-2 rounded-lg border border-gray-300 cursor-pointer transition-all">الإكسسوارات</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-gray-700 mb-3">نطاق السعر</h4>
+                            <div class="space-y-3">
+                                <input type="range" id="price-min" class="price-slider w-full" min="0" max="1000" value="0">
+                                <input type="range" id="price-max" class="price-slider w-full" min="0" max="1000" value="1000">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>$<span id="price-min-value">0</span></span>
+                                    <span>$<span id="price-max-value">1000</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-gray-700 mb-3">الترتيب حسب</h4>
+                            <select id="sort-select" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage focus:border-transparent">
+                                <option value="featured">المميزة</option>
+                                <option value="price-low">السعر: من الأقل للأعلى</option>
+                                <option value="price-high">السعر: من الأعلى للأقل</option>
+                                <option value="name">الاسم أ-ي</option>
+                                <option value="newest">الأحدث أولاً</option>
+                            </select>
+                        </div>
+
+                        <!-- Clear Filters -->
+                        <button id="clear-filters" class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                            مسح جميع الفلاتر
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <span id="results-count" class="text-gray-600">عرض جميع المنتجات</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button id="grid-view" class="p-2 text-sage bg-sage/10 rounded-lg">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>
+                            </button>
+                            <button id="list-view" class="p-2 text-gray-400 hover:text-sage rounded-lg">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="products-grid" class="product-grid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="loading" class="hidden text-center py-12">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-sage"></div>
+                        <p class="mt-4 text-gray-600">جاري تحميل المنتجات...</p>
+                    </div>
+
+                    <!-- No Results -->
+                    <div id="no-results" class="hidden text-center py-12">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 6.306a7.962 7.962 0 00-6 0m6 0V3a1 1 0 00-1-1H10a1 1 0 00-1 1v3.306"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">لم يتم العثور على منتجات</h3>
+                        <p class="mt-1 text-sm text-gray-500">جرب تعديل الفلاتر أو كلمات البحث.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-gradient mb-4">LUXE</h3>
+                    <p class="text-gray-400">تميز مختار للحياة الحديثة. اكتشف منتجات فاخرة تعرف أسلوبك.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">المنتجات</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">حولنا</a></li>
+                        <li><a href="cart.html" class="hover:text-white transition-colors">السلة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">الفئات</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html?category=electronics" class="hover:text-white transition-colors">الإلكترونيات</a></li>
+                        <li><a href="products.html?category=fashion" class="hover:text-white transition-colors">الموضة</a></li>
+                        <li><a href="products.html?category=home" class="hover:text-white transition-colors">المنزل والمعيشة</a></li>
+                        <li><a href="products.html?category=beauty" class="hover:text-white transition-colors">الجمال</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">إنستغرام</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تويتر</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">فيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LUXE. جميع الحقوق محفوظة. مصنوع بتميز.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>

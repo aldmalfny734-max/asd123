@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - متجر التجارة الإلكترونية الحديث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A8B;
+            --terracotta: #C4704A;
+            --warm-white: #FAFAFA;
+            --charcoal: #2C2C2C;
+            --muted-gold: #D4A574;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--warm-white) 0%, #F5F5F5 100%);
+            color: var(--charcoal);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(139, 154, 139, 0.1) 0%, rgba(196, 112, 74, 0.1) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 154, 139, 0.4);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gradient">LUXE</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage transition-colors">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage transition-colors">المنتجات</a>
+                    <a href="about.html" class="text-gray-700 hover:text-sage transition-colors">حولنا</a>
+                    <div class="relative">
+                        <button id="cart-btn" class="flex items-center space-x-2 text-gray-700 hover:text-sage transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                            <span id="cart-count" class="bg-sage text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                        <span class="block stagger-animation">تميز</span>
+                        <span class="block text-gradient stagger-animation">مختار</span>
+                        <span class="block stagger-animation">للحياة الحديثة</span>
+                    </h1>
+
+                    <p class="text-xl text-gray-600 leading-relaxed stagger-animation">
+                        اكتشف منتجات فاخرة مختارة بعناية لترتقي بأسلوب حياتك. من التكنولوجيا المتطورة إلى الموضة الخالدة، وجد كل ما يعرف أسلوبك الشخصي.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 stagger-animation">
+                        <button onclick="window.location.href='products.html'" class="btn-primary text-white px-8 py-4 rounded-full font-semibold">
+                            تسوق المجموعة
+                        </button>
+                        <button onclick="scrollToSection('featured')" class="border-2 border-sage text-sage px-8 py-4 rounded-full font-semibold hover:bg-sage hover:text-white transition-all">
+                            استكشف المميزة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="floating-animation">
+                        <img src="resources/hero-main.png" alt="Premium Lifestyle Products" class="w-full h-auto rounded-2xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Carousel -->
+    <section id="featured" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">المنتجات المميزة</h2>
+                <p class="text-xl text-gray-600 stagger-animation">اختيارات مختارة من مجموعتنا الفاخرة</p>
+            </div>
+            
+            <div class="splide" id="featured-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/65bf1748006f1cd1965f6eba9fb919442924742c.jpg" alt="Premium Tech Bundle" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-semibold mb-2">حزمة التكنولوجيا الفاخرة</h3>
+                                    <p class="text-gray-600 mb-4">سماعات لاسلكية وإكسسوارات الهواتف الذكية</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-sage">$299</span>
+                                        <button onclick="addToCart('tech-bundle', 'حزمة التكنولوجيا الفاخرة', 299)" class="btn-primary text-white px-6 py-2 rounded-full">
+                                            أضف إلى السلة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/hulaglobal.com/d8b55e38d79fd87a290182e80540b2b857e0b8ff.webp" alt="Designer Dress" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-semibold mb-2">فستان مصمم</h3>
+                                    <p class="text-gray-600 mb-4">مجموعة ملابس مسائية أنيقة</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-sage">$189</span>
+                                        <button onclick="addToCart('designer-dress', 'فستان مصمم', 189)" class="btn-primary text-white px-6 py-2 rounded-full">
+                                            أضف إلى السلة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/olivias.com/3944960df3d78a0479bdd364943f47a59a809679.jpg" alt="Modern Furniture" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-semibold mb-2">أثاث حديث</h3>
+                                    <p class="text-gray-600 mb-4">قطع ديكور منزلي بسيط</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-sage">$459</span>
+                                        <button onclick="addToCart('modern-furniture', 'أثاث حديث', 459)" class="btn-primary text-white px-6 py-2 rounded-full">
+                                            أضف إلى السلة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/cadf185d0a687c72c5c4fa056a8bd2aaf26662ba.jpg" alt="Premium Skincare" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-semibold mb-2">عناية بالبشرة الفاخرة</h3>
+                                    <p class="text-gray-600 mb-4">جمال فاخر ورعاية شخصية</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-sage">$129</span>
+                                        <button onclick="addToCart('premium-skincare', 'عناية بالبشرة الفاخرة', 129)" class="btn-primary text-white px-6 py-2 rounded-full">
+                                            أضف إلى السلة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 stagger-animation">تسوق حسب الفئة</h2>
+                <p class="text-xl text-gray-600 stagger-animation">استكشف مجموعاتنا المختارة</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn1.epicgames.com/42dbbf9de37149cadf81803ad22ac723d782f571.png" alt="Electronics" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">الإلكترونيات</h3>
+                        <p class="text-gray-600 mb-4">أحدث التكنولوجيا والأجهزة</p>
+                        <button onclick="window.location.href='products.html?category=electronics'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق الإلكترونيات ←
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.designscene.net/494c7c307625b6180b257d7bea04e0050669687c.jpg" alt="Fashion" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">الموضة</h3>
+                        <p class="text-gray-600 mb-4">ملابس وإكسسوارات مصممة</p>
+                        <button onclick="window.location.href='products.html?category=fashion'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق الموضة ←
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.thewowstyle.com/dfa9e7cce0e787460e733287686395ee3063b291.jpg" alt="Home & Living" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">المنزل والمعيشة</h3>
+                        <p class="text-gray-600 mb-4">أثاث وديكور حديث</p>
+                        <button onclick="window.location.href='products.html?category=home'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق المنزل ←
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/cadf185d0a687c72c5c4fa056a8bd2aaf26662ba.jpg" alt="Beauty" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">الجمال</h3>
+                        <p class="text-gray-600 mb-4">عناية بالبشرة ومستحضرات تجميل فاخرة</p>
+                        <button onclick="window.location.href='products.html?category=beauty'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق الجمال ←
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/marvel-b1-cdn.bc0a.com/598d420ddfffe5abeb39cc9c2361502a8a85e1d3.jpg" alt="Sports" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">الرياضة واللياقة</h3>
+                        <p class="text-gray-600 mb-4">معدات وأدوات رياضية</p>
+                        <button onclick="window.location.href='products.html?category=sports'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق الرياضة ←
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg stagger-animation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/7457e93bd521be30917f2b2680f375f6caf7e028.jpg" alt="Accessories" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">الإكسسوارات</h3>
+                        <p class="text-gray-600 mb-4">مجوهرات وساعات والمزيد</p>
+                        <button onclick="window.location.href='products.html?category=accessories'" class="text-sage font-semibold hover:text-terracotta transition-colors">
+                            تسوق الإكسسوارات ←
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-20 bg-sage text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-4">ابق على اطلاع</h2>
+            <p class="text-xl mb-8 opacity-90">احصل على وصول حصري للمجموعات الجديدة والعروض الخاصة</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="أدخل بريدك الإلكتروني" class="flex-1 px-6 py-3 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-white">
+                <button class="bg-white text-sage px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    اشترك
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-gradient mb-4">LUXE</h3>
+                    <p class="text-gray-400">تميز مختار للحياة الحديثة. اكتشف منتجات فاخرة تعرف أسلوبك.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html" class="hover:text-white transition-colors">المنتجات</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">حولنا</a></li>
+                        <li><a href="cart.html" class="hover:text-white transition-colors">السلة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">الفئات</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html?category=electronics" class="hover:text-white transition-colors">الإلكترونيات</a></li>
+                        <li><a href="products.html?category=fashion" class="hover:text-white transition-colors">الموضة</a></li>
+                        <li><a href="products.html?category=home" class="hover:text-white transition-colors">المنزل والمعيشة</a></li>
+                        <li><a href="products.html?category=beauty" class="hover:text-white transition-colors">الجمال</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">إنستغرام</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تويتر</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">فيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LUXE. جميع الحقوق محفوظة. مصنوع بتميز.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - LUXE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A8B;
+            --terracotta: #C4704A;
+            --warm-white: #FAFAFA;
+            --charcoal: #2C2C2C;
+            --muted-gold: #D4A574;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--warm-white) 0%, #F5F5F5 100%);
+            color: var(--charcoal);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B9A8B 0%, #C4704A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 154, 139, 0.4);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .quantity-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--sage);
+            color: white;
+        }
+        
+        .checkout-step {
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-step.active {
+            opacity: 1;
+            color: var(--sage);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(139, 154, 139, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gradient">LUXE</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sage transition-colors">الرئيسية</a>
+                    <a href="products.html" class="text-gray-700 hover:text-sage transition-colors">المنتجات</a>
+                    <a href="about.html" class="text-gray-700 hover:text-sage transition-colors">حولنا</a>
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 text-sage font-semibold">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                            <span id="cart-count" class="bg-sage text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-sage/10 to-terracotta/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-6xl font-bold mb-4 text-gradient">سلة التسوق</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">راجع العناصر المختارة وتابع إلى الدفع</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">عناصرك</h2>
+                            <button id="clear-cart" class="text-red-500 hover:text-red-700 transition-colors">
+                                مسح الكل
+                            </button>
+                        </div>
+                        
+                        <!-- Empty Cart State -->
+                        <div id="empty-cart" class="hidden text-center py-12">
+                            <svg class="mx-auto h-24 w-24 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">سلة التسوق فارغة</h3>
+                            <p class="mt-2 text-gray-500">ابدأ التسوق لإضافة عناصر إلى سلة التسوق</p>
+                            <button onclick="window.location.href='products.html'" class="btn-primary text-white px-8 py-3 rounded-full font-semibold mt-6">
+                                تسوق الآن
+                            </button>
+                        </div>
+                        
+                        <!-- Cart Items List -->
+                        <div id="cart-items" class="space-y-4">
+                            <!-- Cart items will be dynamically loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Recommended Products -->
+                    <div class="mt-8 bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">قد يعجبك أيضًا</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                                <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/65bf1748006f1cd1965f6eba9fb919442924742c.jpg" alt="Wireless Earbuds" class="w-16 h-16 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold">سماعات أذن لاسلكية فاخرة</h4>
+                                    <p class="text-sage font-bold">$149</p>
+                                </div>
+                                <button onclick="addToCart('wireless-earbuds', 'Premium Wireless Earbuds', 149)" class="btn-primary text-white px-4 py-2 rounded-lg text-sm">
+                                    إضافة
+                                </button>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                                <img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/cadf185d0a687c72c5c4fa056a8bd2aaf26662ba.jpg" alt="Skincare Set" class="w-16 h-16 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold">مجموعة عناية بالبشرة الفاخرة</h4>
+                                    <p class="text-sage font-bold">$89</p>
+                                </div>
+                                <button onclick="addToCart('skincare-set', 'Luxury Skincare Set', 89)" class="btn-primary text-white px-4 py-2 rounded-lg text-sm">
+                                    إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary & Checkout -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-xl font-bold mb-6">ملخص الطلب</h3>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span>المجموع الفرعي</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>الشحن</span>
+                                <span id="shipping">$9.99</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>الضريبة</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="border-t pt-4">
+                                <div class="flex justify-between font-bold text-lg">
+                                    <span>المجموع</span>
+                                    <span id="total" class="text-sage">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="mb-6">
+                            <div class="flex space-x-2">
+                                <input type="text" id="promo-code" placeholder="رمز الخصم" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg form-input">
+                                <button id="apply-promo" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                                    تطبيق
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button id="checkout-btn" class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg mb-4">
+                            المتابعة إلى الدفع
+                        </button>
+
+                        <button onclick="window.location.href='products.html'" class="w-full border-2 border-sage text-sage py-3 rounded-lg font-semibold hover:bg-sage hover:text-white transition-all">
+                            متابعة التسوق
+                        </button>
+
+                        <!-- Payment Methods -->
+                        <div class="mt-6 pt-6 border-t">
+                            <p class="text-sm text-gray-600 mb-3">نحن نقبل</p>
+                            <div class="flex space-x-2">
+                                <div class="w-8 h-5 bg-blue-600 rounded text-white text-xs flex items-center justify-center font-bold">VISA</div>
+                                <div class="w-8 h-5 bg-red-600 rounded text-white text-xs flex items-center justify-center font-bold">MC</div>
+                                <div class="w-8 h-5 bg-yellow-500 rounded text-black text-xs flex items-center justify-center font-bold">AMEX</div>
+                                <div class="w-8 h-5 bg-indigo-600 rounded text-white text-xs flex items-center justify-center font-bold">PP</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">الدفع</h2>
+                    <button id="close-checkout" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Checkout Steps -->
+                <div class="flex items-center justify-center mt-6 space-x-4">
+                    <div class="checkout-step active flex items-center">
+                        <div class="w-8 h-8 bg-sage text-white rounded-full flex items-center justify-center text-sm font-bold mr-2">1</div>
+                        <span class="font-semibold">المعلومات</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-gray-300"></div>
+                    <div class="checkout-step flex items-center">
+                        <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-bold mr-2">2</div>
+                        <span>الدفع</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-gray-300"></div>
+                    <div class="checkout-step flex items-center">
+                        <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-bold mr-2">3</div>
+                        <span>مكتمل</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Step 1: Customer Information -->
+                <div id="step-1" class="checkout-content">
+                    <form id="customer-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الاسم الأول</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">اسم العائلة</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">البريد الإلكتروني</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">الهاتف</label>
+                            <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">العنوان</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">المدينة</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الولاية</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الرمز البريدي</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                                المتابعة إلى الدفع
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Payment (Hidden by default) -->
+                <div id="step-2" class="checkout-content hidden">
+                    <div class="text-center py-12">
+                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-sage"></div>
+                        <h3 class="mt-4 text-lg font-medium">معالجة الدفع...</h3>
+                        <p class="mt-2 text-gray-500">يرجى الانتظار بينما نؤمن طلبك</p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Complete (Hidden by default) -->
+                <div id="step-3" class="checkout-content hidden">
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">تم تأكيد الطلب!</h3>
+                        <p class="text-gray-600 mb-6">شكرًا لك على شرائك. ستتلقى رسالة تأكيد عبر البريد الإلكتروني قريبًا.</p>
+                        <div class="space-y-3">
+                            <button onclick="window.location.href='index.html'" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                                متابعة التسوق
+                            </button>
+                            <button onclick="clearCart(); window.location.href='index.html'" class="w-full border-2 border-sage text-sage py-3 rounded-lg font-semibold hover:bg-sage hover:text-white transition-all">
+                                بدء طلب جديد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-gradient mb-4">LUXE</h3>
+                    <p class="text-gray-400">تميز مختار للحياة الحديثة. اكتشف منتجات فاخرة تعرف أسلوبك.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">الرئيسية</a></li>
+                        <li><a href="products.html" class="hover:text-white transition-colors">المنتجات</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">حولنا</a></li>
+                        <li><a href="cart.html" class="hover:text-white transition-colors">السلة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">الفئات</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html?category=electronics" class="hover:text-white transition-colors">الإلكترونيات</a></li>
+                        <li><a href="products.html?category=fashion" class="hover:text-white transition-colors">الموضة</a></li>
+                        <li><a href="products.html?category=home" class="hover:text-white transition-colors">المنزل والمعيشة</a></li>
+                        <li><a href="products.html?category=beauty" class="hover:text-white transition-colors">الجمال</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">إنستغرام</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تويتر</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">فيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LUXE. جميع الحقوق محفوظة. مصنوع بتميز.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
